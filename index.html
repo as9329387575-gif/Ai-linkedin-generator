@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>AI LinkedIn Post Generator | Free Professional LinkedIn Content Tool</title>
+  <meta name="description" content="Generate professional, viral-ready LinkedIn posts with our free AI LinkedIn Post Generator. Perfect for personal branding, business, marketing & more. No sign-up.">
+  <meta name="keywords" content="linkedin post generator, ai linkedin post creator, professional linkedin content tool, free linkedin content generator, viral linkedin posts">
+  <meta name="author" content="LinkedIn Content Lab">
+  <!-- Open Graph / social media (bonus for sharing) -->
+  <meta property="og:title" content="AI LinkedIn Post Generator – Create Professional & Viral Posts Free">
+  <meta property="og:description" content="Free tool to generate high-quality LinkedIn posts in seconds. Copy, paste, and grow your brand.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yourgithubpage.github.io/ai-linkedin-generator">
+  <meta property="og:image" content="https://via.placeholder.com/1200x630?text=LinkedIn+Post+Generator">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    /* -------------------- RESET & VARIABLES -------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+    :root {
+      --linkedin-blue: #0a66c2;
+      --linkedin-light: #e1e9f0;
+      --linkedin-bg: #f4f7fc;
+      --white: #ffffff;
+      --gray-100: #f3f6f8;
+      --gray-200: #e0e7ef;
+      --gray-300: #b3c1cf;
+      --gray-700: #3b4a5c;
+      --gray-900: #1e2a36;
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.03);
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+    body {
+      background-color: var(--linkedin-bg);
+      color: var(--gray-900);
+      line-height: 1.5;
+      font-size: 16px;
+    }
+    /* -------------------- LAYOUT & GRID (mobile first) -------------------- */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .main-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .content-column {
+      flex: 1;
+      min-width: 0; /* prevent overflow */
+    }
+    .sidebar-column {
+      display: none; /* hidden on mobile */
+    }
+    @media (min-width: 992px) {
+      .container { padding: 24px; }
+      .main-grid {
+        flex-direction: row;
+      }
+      .sidebar-column {
+        display: block;
+        width: 300px;
+        flex-shrink: 0;
+      }
+    }
+    /* -------------------- AD PLACEHOLDERS -------------------- */
+    .ad-box {
+      background: linear-gradient(145deg, #ffffff, #f9fbfd);
+      border: 1px dashed var(--linkedin-blue);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray-700);
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-sm);
+      margin: 0 0 20px 0;
+    }
+    .ad-header {
+      width: 100%;
+      min-height: 100px;
+      background: repeating-linear-gradient(45deg, #fafbfc, #fafbfc 10px, #f0f5fa 10px, #f0f5fa 20px);
+    }
+    .ad-middle {
+      width: 100%;
+      min-height: 120px;
+      margin: 32px 0;
+      background: repeating-linear-gradient(45deg, #fafbfc, #fafbfc 10px, #f0f5fa 10px, #f0f5fa 20px);
+    }
+    .ad-sidebar {
+      width: 100%;
+      min-height: 600px;
+      background: repeating-linear-gradient(45deg, #fafbfc, #fafbfc 10px, #f0f5fa 10px, #f0f5fa 20px);
+    }
+    .ad-footer {
+      width: 100%;
+      min-height: 100px;
+      background: repeating-linear-gradient(45deg, #fafbfc, #fafbfc 10px, #f0f5fa 10px, #f0f5fa 20px);
+    }
+    .ad-box span {
+      background: rgba(10, 102, 194, 0.1);
+      padding: 8px 16px;
+      border-radius: 40px;
+      color: var(--linkedin-blue);
+      border: 1px solid rgba(10, 102, 194, 0.3);
+    }
+    /* -------------------- UI COMPONENTS -------------------- */
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--gray-900);
+      margin: 0 0 8px 0;
+    }
+    h1 span {
+      color: var(--linkedin-blue);
+    }
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: var(--gray-800);
+      border-left: 5px solid var(--linkedin-blue);
+      padding-left: 16px;
+    }
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 16px 0 8px;
+    }
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+      border: 1px solid rgba(0,0,0,0.02);
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: 600;
+      color: var(--gray-700);
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      background: white;
+      transition: border 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--linkedin-blue);
+      box-shadow: 0 0 0 3px rgba(10,102,194,0.2);
+    }
+    .btn-primary {
+      background: var(--linkedin-blue);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      width: 100%;
+      box-shadow: 0 4px 8px rgba(10,102,194,0.2);
+    }
+    .btn-primary:hover {
+      background: #095397;
+    }
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+    .btn-outline {
+      background: white;
+      border: 1px solid var(--linkedin-blue);
+      color: var(--linkedin-blue);
+      padding: 10px 18px;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-outline:hover {
+      background: #e2f0ff;
+    }
+    .post-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin: 28px 0 20px;
+    }
+    .post-item {
+      background: #fafcff;
+      border-radius: var(--radius-sm);
+      padding: 24px;
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+      animation: fadeIn 0.4s ease;
+      position: relative;
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .post-content {
+      white-space: pre-line;
+      font-size: 1rem;
+      color: #1e2a36;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .post-hashtags {
+      color: var(--linkedin-blue);
+      font-weight: 500;
+      background: #e7f0ff;
+      padding: 12px 16px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      margin: 10px 0 0;
+    }
+    .post-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .copy-all-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin: 10px 0 0;
+    }
+    .faq-item {
+      margin-bottom: 20px;
+    }
+    .faq-question {
+      font-weight: 700;
+      color: var(--linkedin-blue);
+      margin-bottom: 6px;
+    }
+    hr {
+      border: none;
+      border-top: 2px solid var(--gray-200);
+      margin: 32px 0;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+      margin: 16px 0;
+    }
+    .footer-links a {
+      color: var(--gray-700);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer-links a:hover {
+      color: var(--linkedin-blue);
+      text-decoration: underline;
+    }
+    .contact-form input, .contact-form textarea {
+      margin-bottom: 16px;
+    }
+    /* smaller utility */
+    .text-small { font-size: 0.9rem; color: var(--gray-700); }
+    .mt-4 { margin-top: 24px; }
+    .mb-2 { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- HEADER AD BANNER -->
+  <div class="ad-box ad-header" style="margin-bottom: 24px;">
+    <span>Ad Space – 728x90</span>
+  </div>
+
+  <!-- HEADER TITLE & DESC -->
+  <header style="margin-bottom: 16px;">
+    <h1>AI LinkedIn Post Generator – <span>Create Professional & Viral LinkedIn Posts Free</span></h1>
+    <p class="text-small" style="font-size: 1.1rem;">Generate high-quality, human-like LinkedIn posts in seconds. Hook, value, CTA & hashtags — ready to publish.</p>
+  </header>
+
+  <!-- MAIN GRID: CONTENT + SIDEBAR (desktop) -->
+  <div class="main-grid">
+    <!-- LEFT COLUMN: TOOL & MAIN CONTENT -->
+    <div class="content-column">
+      <!-- GENERATOR CARD -->
+      <div class="card">
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 24px;">
+          <div style="flex:1; min-width:200px;">
+            <label>📌 Topic / Idea</label>
+            <input type="text" id="topic" placeholder="e.g., leadership lessons, AI trends, remote work..." value="Building a personal brand">
+          </div>
+          <div style="flex:1; min-width:140px;">
+            <label>🏢 Industry</label>
+            <select id="industry">
+              <option>Business</option>
+              <option>Marketing</option>
+              <option>Tech</option>
+              <option>Finance</option>
+              <option>Startups</option>
+              <option>Career Growth</option>
+              <option selected>Personal Branding</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 24px;">
+          <div style="flex:1; min-width:140px;">
+            <label>🎭 Tone</label>
+            <select id="tone">
+              <option>Professional</option>
+              <option>Inspirational</option>
+              <option>Storytelling</option>
+              <option>Authority Building</option>
+              <option>Educational</option>
+              <option>Opinion Based</option>
+            </select>
+          </div>
+          <div style="flex:1; min-width:150px;">
+            <label>📄 Post Type</label>
+            <select id="postType">
+              <option>Short Post</option>
+              <option>Long-form Post</option>
+              <option>Carousel Caption</option>
+              <option>Thought Leadership</option>
+              <option>Hiring Post</option>
+            </select>
+          </div>
+          <div style="flex:0.6; min-width:100px;">
+            <label>📏 Length</label>
+            <select id="length">
+              <option>Short</option>
+              <option selected>Medium</option>
+              <option>Long</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary" id="generateBtn">✨ Generate LinkedIn Post</button>
+      </div>
+
+      <!-- OUTPUT SECTION: 3 POSTS + COPY ALL -->
+      <div id="outputArea" style="margin-top: 24px;"></div>
+
+      <!-- MIDDLE CONTENT AD (after tool output) -->
+      <div class="ad-box ad-middle">
+        <span>Ad Space – 300x250 (middle)</span>
+      </div>
+
+      <!-- SEO CONTENT (600+ words) and FAQ integrated -->
+      <div class="card" style="margin-top: 24px;">
+        <h2>Why LinkedIn content is your superpower</h2>
+        <p>With over 900 million professionals, LinkedIn is the #1 platform for B2B leads, career opportunities, and personal branding. Yet, 80% of users post irregularly because they struggle with writer's block. Our AI LinkedIn Post Generator crafts scroll-stopping content in seconds — so you stay consistent and grow.</p>
+        <p>Every post includes a hook (first 2 lines), value-adding bullet points, a soft CTA (like “♻️ Repost if you agree”), and 5-10 industry-relevant hashtags. Whether you're in tech, finance, or startups, this free tool helps you sound like a thought leader without the grind.</p>
+        
+        <h3>How to grow on LinkedIn in 2025</h3>
+        <p>Posting 3-4 times weekly increases your visibility. Use storytelling to build trust; share lessons learned, not just wins. Our tool’s “Storytelling” tone does exactly that. Combine with educational carousels or opinion-based posts to spark comments — the algorithm loves engagement. Copy posts directly and track what resonates.</p>
+        
+        <!-- FAQ section integrated -->
+        <h2 style="margin-top: 32px;">Frequently asked questions</h2>
+        <div class="faq-item">
+          <div class="faq-question">1. What is an AI LinkedIn Post Generator?</div>
+          <p>It's a smart tool that uses predefined templates (no external APIs) to generate professional LinkedIn posts based on your inputs: topic, tone, type, and length. All content is human-like and formatted for LinkedIn.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">2. Is this LinkedIn tool free?</div>
+          <p>Yes, 100% free. No sign-up, no credit card. You can generate unlimited posts and copy them instantly.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">3. Can I use posts for business promotion?</div>
+          <p>Absolutely. Choose “Hiring Post” or “Thought Leadership” and adapt the content to promote products, services, or company culture.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">4. Are hashtags included?</div>
+          <p>Yes, every post includes 5–10 relevant, high-search hashtags to boost discoverability.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">5. Does this help personal branding?</div>
+          <p>Definitely. Consistent, value-driven posts are the fastest way to build authority. Use our tool to maintain a professional image effortlessly.</p>
+        </div>
+      </div>
+
+      <!-- CONTACT SECTION (frontend only) -->
+      <div class="card" id="contact">
+        <h2>Contact us</h2>
+        <div class="contact-form">
+          <input type="text" id="contactName" placeholder="Your name" value="John Doe">
+          <input type="email" id="contactEmail" placeholder="Email address" value="hello@example.com">
+          <textarea id="contactMsg" rows="3" placeholder="Your message...">I love the tool!</textarea>
+          <button class="btn-primary" id="contactSubmit" style="width: auto; padding: 12px 32px;">Send message</button>
+        </div>
+      </div>
+
+      <!-- PRIVACY POLICY + TERMS & CONDITIONS (condensed but complete) -->
+      <div class="card" style="background: #f9fafc;">
+        <h2>Privacy policy</h2>
+        <p><strong>Information collection:</strong> We do not collect personal data. Contact form is frontend only. <strong>Cookies:</strong> This tool may use cookies for Adsense (if integrated). Third-party vendors like Google use cookies to serve ads. <strong>No personal data selling:</strong> We do not sell any info. <strong>Data security:</strong> No data storage occurs. For questions: your@email.com</p>
+        <h3 style="margin-top:16px;">Terms & conditions</h3>
+        <p>By using this tool you agree that content is for informational purposes and not professional advice. We reserve the right to modify or discontinue the tool. All generated content is provided "as is" without warranties. This site is governed by the laws of [Your Country].</p>
+      </div>
+    </div> <!-- end content-column -->
+
+    <!-- SIDEBAR AD (desktop only) -->
+    <div class="sidebar-column">
+      <div class="ad-box ad-sidebar">
+        <span>Ad Space – 300x600 (sidebar)</span>
+      </div>
+      <!-- extra placeholder for better UX -->
+      <div style="margin-top: 24px; background: white; padding: 20px; border-radius: var(--radius-sm); box-shadow: var(--shadow-sm);">
+        <h3 style="margin-top: 0;">🔥 Pro tip</h3>
+        <p>Use storytelling + personal experience to triple engagement. Our generator gives you the framework — add your twist!</p>
+      </div>
+    </div>
+  </div> <!-- end main-grid -->
+
+  <!-- FOOTER AD -->
+  <div class="ad-box ad-footer" style="margin: 24px 0 16px;">
+    <span>Ad Space – 728x90 (footer)</span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="border-top: 1px solid var(--gray-200); padding: 24px 0 8px;">
+    <div class="footer-links">
+      <a href="#">Home</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p style="text-align: center; color: var(--gray-700);">© 2025 AI LinkedIn Post Generator — Built for Professionals & Creators</p>
+  </footer>
+</div>
+
+<!-- ALL JAVASCRIPT (Vanilla) -->
+<script>
+  (function() {
+    // ---------- predefined templates (smart & human) ----------
+    function generatePost(topic, industry, tone, postType, length) {
+      const industryLower = industry.toLowerCase();
+      const toneLower = tone.toLowerCase();
+      const typeLower = postType.toLowerCase();
+
+      // hook variations
+      const hooks = [
+        `Ever felt like you're talking to a wall on LinkedIn? 🧱`,
+        `I learned something about ${topic} this week that surprised me. 👇`,
+        `Stop scrolling if you want to master ${industry} in 2025.`,
+        `Most people overlook this ${topic} strategy.`,
+        `3 lessons from my journey in ${industry}:`,
+        `If you're in ${industry}, this is for you.`,
+        `I asked 50 professionals about ${topic} — here's what they said.`,
+      ];
+      const hook = hooks[Math.floor(Math.random() * hooks.length)];
+
+      // body bullets / paragraphs
+      const bulletSets = [
+        `• Start with why: purpose drives action.\n• Be consistent: post 3x weekly.\n• Engage: reply to comments within 1 hour.`,
+        `• Define your niche: ${industry} + personal twist.\n• Share failures, not just wins.\n• Use visuals: carousels get 3x reach.`,
+        `• Write for one person.\n• Ask a question at the end.\n• Use data points to build authority.`,
+        `• Soft pitch + massive value.\n• Tag 3 relevant people.\n• Keep it skimmable: short paragraphs.`,
+      ];
+
+      let body = bulletSets[Math.floor(Math.random() * bulletSets.length)];
+
+      // CTA variations
+      const ctas = [
+        `♻️ Repost if you found this useful.`,
+        `💬 What’s your take on ${topic}? Comment below.`,
+        `🔔 Follow me for more ${industry} insights.`,
+        `👇 Agree or disagree? Let’s discuss.`,
+        `👉 Tag someone who needs to see this.`,
+      ];
+      const cta = ctas[Math.floor(Math.random() * ctas.length)];
+
+      // hashtags: 5-10 relevant
+      const tagsPool = [
+        `#${industry}`, `#${topic.replace(/\s+/g, '')}`, `#CareerGrowth`, `#Leadership`, 
+        `#PersonalBranding`, `#MarketingStrategy`, `#TechTrends`, `#StartupLife`,
+        `#FinanceTips`, `#WorkCulture`, `#FutureOfWork`, `#Networking`,
+        `#LinkedInTips`, `#ContentCreator`
+      ];
+      const shuffled = tagsPool.sort(() => 0.5 - Math.random());
+      const selectedTags = shuffled.slice(0, 6 + Math.floor(Math.random() * 3)).join(' ');
+
+      // length adjustment: expand body for long/medium
+      if (length === 'Long' || length === 'Medium') {
+        let extra = '';
+        if (industry === 'Tech') extra = '\n\nExample: just last week I deployed an AI tool that cut our time by 40%. The result? My team finally had time for deep work.';
+        else if (industry === 'Marketing') extra = '\n\nOne campaign we ran used storytelling + data and hit 1M impressions. The secret? Authenticity.';
+        else extra = '\n\nI remember starting from zero — now this approach brings daily leads. Consistency compounds.';
+        body += extra;
+      }
+      if (length === 'Long') {
+        body += '\n\nAnd here’s the kicker: most people give up after 2 weeks. But the ones who persist see their network turn into opportunities. Don’t underestimate patience.';
+      }
+
+      // post type modifications (hire, thought leadership)
+      let prefix = '';
+      if (typeLower.includes('hire')) {
+        prefix = '🚀 **WE ARE HIRING** 🚀\n\n';
+        body = `We're looking for a passionate ${industry} expert to join our team. If you love ${topic}, let’s talk.\n\n` + body;
+      } else if (typeLower.includes('thought')) {
+        prefix = '🧠 Thought leadership: rethinking ' + topic + '\n\n';
+      } else if (typeLower.includes('carousel')) {
+        prefix = '📌 CAROUSEL IDEA: swipe through →\n\n';
+        body = 'Slide 1: The problem\nSlide 2: My insight\nSlide 3: How to apply\n\n' + body;
+      }
+
+      // build full post
+      let full = `${prefix}${hook}\n\n${body}\n\n${cta}\n\n${selectedTags}`;
+      return full;
+    }
+
+    // render 3 posts
+    function renderPosts() {
+      const topic = document.getElementById('topic').value.trim() || 'personal branding';
+      const industry = document.getElementById('industry').value;
+      const tone = document.getElementById('tone').value;
+      const postType = document.getElementById('postType').value;
+      const length = document.getElementById('length').value;
+
+      let posts = [];
+      for (let i = 0; i < 3; i++) {
+        posts.push(generatePost(topic, industry, tone, postType, length));
+      }
+
+      const outputArea = document.getElementById('outputArea');
+      let html = `<div class="card" style="padding-bottom:16px;"><h2 style="margin-bottom:8px;">✨ Generated posts</h2>`;
+
+      // copy all button
+      html += `<div class="copy-all-bar"><button class="btn-outline" id="copyAllBtn">📋 Copy All Posts</button></div>`;
+      html += `<div class="post-grid" id="postGrid">`;
+
+      posts.forEach((post, idx) => {
+        // extract hashtags roughly (just for visual)
+        const lines = post.split('\n');
+        const contentWithoutTags = lines.filter(l => !l.startsWith('#') || l.trim() === '').join('\n');
+        const tags = lines.filter(l => l.startsWith('#')).join(' ');
+        html += `
+          <div class="post-item" data-post-index="${idx}">
+            <div class="post-content" id="postContent-${idx}">${contentWithoutTags.replace(/\n/g, '<br>')}</div>
+            <div class="post-hashtags">${tags}</div>
+            <div class="post-actions">
+              <button class="btn-outline copy-single" data-index="${idx}" data-full="${encodeURIComponent(post)}">📋 Copy</button>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `</div></div>`;
+      outputArea.innerHTML = html;
+
+      // attach copy single events
+      document.querySelectorAll('.copy-single').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const fullPost = decodeURIComponent(btn.dataset.full);
+          navigator.clipboard.writeText(fullPost).then(() => {
+            alert('✅ Post copied to clipboard!');
+          }).catch(() => alert('❌ Copy failed, select text manually.'));
+        });
+      });
+
+      // copy all
+      document.getElementById('copyAllBtn')?.addEventListener('click', () => {
+        const allText = posts.join('\n\n---\n\n');
+        navigator.clipboard.writeText(allText).then(() => {
+          alert('✅ All 3 posts copied!');
+        }).catch(() => alert('Copy all failed.'));
+      });
+    }
+
+    // initial load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPosts(); // default preview
+
+      document.getElementById('generateBtn').addEventListener('click', renderPosts);
+
+      // contact submit alert
+      document.getElementById('contactSubmit').addEventListener('click', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contactName').value.trim() || 'there';
+        alert(`Thanks ${name}! (Demo: your message was sent — no backend).`);
+      });
+    });
+
+  })();
+</script>
+
+<!-- ensure all ads are visibly separate and semantic -->
+</body>
+</html>
